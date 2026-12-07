@@ -1,0 +1,16 @@
+[Unit]
+Description=Celeb shortest distance web app
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/apps/celeb_shortest_distance
+Environment=APP_ENVIRONMENT=production
+ExecStart=/home/pi/apps/celeb_shortest_distance/target/release/celeb_app
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
