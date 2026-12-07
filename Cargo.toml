@@ -14,16 +14,13 @@ name = "celeb_app"
 path = "src/bin/run_app.rs"
 
 [dependencies]
-actix-cors = "0.7.1"
-actix-files = "0.6.9"
+actix-files = "0.7.6"
 actix-web = "4.21.0"
 config = "0.15.27"
 csv = "1.4.0"
-secrecy = { version = "0.10.3", features = ["serde"] }
 serde = { version = "1.0.228", features = ["derive"] }
 serde-aux = "4.7.0"
-serde_json = "1.0.145"
-sqlx = { version = "0.8.6", features = ["postgres", "runtime-tokio", "sqlite"] }
+sqlx = { version = "0.9.1", features = ["runtime-tokio", "sqlite"] }
 strsim = "0.11.1"
 tokio = { version = "1.48.0", features = ["macros", "rt-multi-thread"] }
 tracing = { version = "0.1.43", features = ["log"] }
@@ -37,4 +34,3 @@ tracing-subscriber = {
     "registry",
   ]
 }
-uuid = { version = "1.18.1", features = ["v4"] }

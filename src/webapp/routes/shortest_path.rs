@@ -76,34 +76,3 @@ pub async fn get_shortest_path(
 
     HttpResponse::Ok().json(shortest_path_json)
 }
-
-// tests
-#[cfg(test)]
-mod tests {
-
-    use crate::data::Actor;
-    use sqlx::{SqlitePool, sqlite::SqliteConnectOptions, sqlite::SqlitePoolOptions};
-
-    fn setup_actor_db() -> SqlitePool {
-        let cnnection_options = SqliteConnectOptions::new().filename("actors.db");
-
-        SqlitePoolOptions::new().connect_lazy_with(cnnection_options)
-    }
-    fn srk() -> Actor {
-        Actor {
-            full_name: "Shah Rukh Khan".to_string(),
-            id: 451321,
-            birth_year: Some(1965),
-        }
-    }
-
-    fn tom_cruise() -> Actor {
-        Actor {
-            full_name: "Tom Cruise".to_string(),
-            id: 129,
-            birth_year: Some(1962),
-        }
-    }
-
-    //
-}

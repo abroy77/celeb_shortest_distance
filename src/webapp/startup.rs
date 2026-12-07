@@ -2,7 +2,6 @@ use crate::configuration::{DatabaseSettings, Settings};
 use crate::data::{MovieDB, MovieDBBuilder};
 use crate::webapp::routes::shortest_path::get_shortest_path;
 use crate::webapp::routes::{get_actor, get_actor_prefix};
-// use actix_cors::Cors;
 use actix_files as fs;
 use actix_web::{App, HttpServer, dev::Server, web};
 use sqlx::sqlite::{SqlitePool, SqlitePoolOptions};
@@ -60,14 +59,6 @@ pub fn run(
     let server = HttpServer::new(move || {
         App::new()
             .wrap(TracingLogger::default())
-            // .wrap(
-            //     Cors::default()
-            //         .allow_any_origin()
-            //         .allow_any_header()
-            //         .allow_any_method(),
-            // )
-            // .route("/health_check", web::get().to(health_check::health_check))
-            // .route("/subscriptions", web::post().to(subscriptions::subscribe))
             .route("/actor", web::get().to(get_actor))
             .route("/actor_prefix", web::post().to(get_actor_prefix))
             .route("/shortest_path", web::post().to(get_shortest_path))
