@@ -174,7 +174,6 @@ impl Display for Actor {
 }
 
 #[cfg(test)]
-
 mod test {
     use super::*;
 

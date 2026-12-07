@@ -53,7 +53,7 @@ async fn main() {
     let actors = MovieDBBuilder::read_actors(&actor_file).unwrap_or_else(|err| {
         panic!(
             "Problem reading actors from file {:?}: {:?}",
-            &actor_file, err
+            actor_file, err
         );
     });
 
